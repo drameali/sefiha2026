@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription SEFIHA 2026</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+
+    .container {
+      width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      height: 80px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2d7d46;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px;
+      width: 100%;
+      background: #2d7d46;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #24653a;
+    }
+
+    .note {
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="assets/logo_aeemci.png.jpg" alt="Logo AEEMCI" class="logo">
+
+    <h1>INSCRIPTION SEFIHA 2026</h1>
+
+    <form id="inscriptionForm" onsubmit="return goToPaymentPage()">
+      <label>Nom et prénom</label>
+      <input type="text" name="nom" required>
+
+      <label>Sexe</label>
+      <select name="sexe" required>
+        <option value="">--Choisir--</option>
+        <option value="F">Féminin</option>
+        <option value="M">Masculin</option>
+      </select>
+
+      <label>Sous-comité</label>
+      <select name="souscomite" id="souscomite" required>
+        <option value="">--Choisir--</option>
+        <option value="Satama">Satama (1000F)</option>
+        <option value="Niakara">Niakara (2000F)</option>
+        <option value="Tafiré">Tafiré (1500F)</option>
+        <option value="Katiola">Katiola (1500F)</option>
+        <option value="Bonieré">Bonieré (3000F)</option>
+        <option value="Foumbolo">Foumbolo (2000F)</option>
+      </select>
+
+      <label>Numéro personnel</label>
+      <input type="tel" name="numero_personnel" required>
+
+      <label>Numéro d’un parent</label>
+      <input type="tel" name="numero_parent" required>
+
+      <label>Photo</label>
+      <input type="file" name="photo" accept="image/*" required>
+
+      <button type="submit">Payer maintenant</button>
+    </form>
+
+    <p class="note">Vous serez redirigé vers la page de paiement Wave.</p>
+  </div>
+
+  <script>
+    function goToPaymentPage() {
+      const souscomite = document.getElementById('souscomite').value;
+      let montant = 2000;
+
+      switch (souscomite.toLowerCase()) {
+        case 'satama': montant = 1000; break;
+        case 'niakara': montant = 2000; break;
+        case 'tafïré':
+        case 'tafira': montant = 1500; break;
+        case 'katiola': montant = 1500; break;
+        case 'bonieré':
+        case 'boniere': montant = 3000; break;
+        case 'foumbolo': montant = 2000; break;
+      }
+
+      // Redirection vers Wave avec le montant correct
+      const waveURL = `https://pay.wave.com/m/M_Yxt9eJ0jLq6Z/c/ci/?amount=${montant}`;
+      window.location.href = waveURL;
+
+      return false; // Empêche l'envoi classique du formulaire
+    }
+  </script>
+</body>
+</html>
